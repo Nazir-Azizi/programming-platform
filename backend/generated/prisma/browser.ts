@@ -17,4 +17,63 @@ import * as Prisma from './internal/prismaNamespaceBrowser.ts'
 export { Prisma }
 export * as $Enums from './enums.ts'
 export * from './enums.ts';
-
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel
+/**
+ * Model Topic
+ * 
+ */
+export type Topic = Prisma.TopicModel
+/**
+ * Model Problem
+ * 
+ */
+export type Problem = Prisma.ProblemModel
+/**
+ * Model TopicProblem
+ * 
+ */
+export type TopicProblem = Prisma.TopicProblemModel
+/**
+ * Model TestCase
+ * 
+ */
+export type TestCase = Prisma.TestCaseModel
+/**
+ * Model ProgrammingLanguage
+ * 
+ */
+export type ProgrammingLanguage = Prisma.ProgrammingLanguageModel
+/**
+ * Model Submission
+ * 
+ */
+export type Submission = Prisma.SubmissionModel
+/**
+ * Model EvaluationJob
+ * 
+ */
+export type EvaluationJob = Prisma.EvaluationJobModel
+/**
+ * Model EvaluationResult
+ * 
+ */
+export type EvaluationResult = Prisma.EvaluationResultModel
+/**
+ * Model AIFeedback
+ * 
+ */
+export type AIFeedback = Prisma.AIFeedbackModel
+/**
+ * Model TopicProgress
+ * 
+ */
+export type TopicProgress = Prisma.TopicProgressModel
+/**
+ * Model UserProblemProgress
+ * 
+ */
+export type UserProblemProgress = Prisma.UserProblemProgressModel

@@ -41,4 +41,63 @@ export const PrismaClient = $Class.getPrismaClientClass()
 export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts extends Prisma.PrismaClientOptions["omit"] = Prisma.PrismaClientOptions["omit"], ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = $Class.PrismaClient<LogOpts, OmitOpts, ExtArgs>
 export { Prisma }
 
-
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel
+/**
+ * Model Topic
+ * 
+ */
+export type Topic = Prisma.TopicModel
+/**
+ * Model Problem
+ * 
+ */
+export type Problem = Prisma.ProblemModel
+/**
+ * Model TopicProblem
+ * 
+ */
+export type TopicProblem = Prisma.TopicProblemModel
+/**
+ * Model TestCase
+ * 
+ */
+export type TestCase = Prisma.TestCaseModel
+/**
+ * Model ProgrammingLanguage
+ * 
+ */
+export type ProgrammingLanguage = Prisma.ProgrammingLanguageModel
+/**
+ * Model Submission
+ * 
+ */
+export type Submission = Prisma.SubmissionModel
+/**
+ * Model EvaluationJob
+ * 
+ */
+export type EvaluationJob = Prisma.EvaluationJobModel
+/**
+ * Model EvaluationResult
+ * 
+ */
+export type EvaluationResult = Prisma.EvaluationResultModel
+/**
+ * Model AIFeedback
+ * 
+ */
+export type AIFeedback = Prisma.AIFeedbackModel
+/**
+ * Model TopicProgress
+ * 
+ */
+export type TopicProgress = Prisma.TopicProgressModel
+/**
+ * Model UserProblemProgress
+ * 
+ */
+export type UserProblemProgress = Prisma.UserProblemProgressModel

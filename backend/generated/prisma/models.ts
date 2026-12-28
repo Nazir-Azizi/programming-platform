@@ -8,4 +8,16 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/User.ts'
+export type * from './models/Topic.ts'
+export type * from './models/Problem.ts'
+export type * from './models/TopicProblem.ts'
+export type * from './models/TestCase.ts'
+export type * from './models/ProgrammingLanguage.ts'
+export type * from './models/Submission.ts'
+export type * from './models/EvaluationJob.ts'
+export type * from './models/EvaluationResult.ts'
+export type * from './models/AIFeedback.ts'
+export type * from './models/TopicProgress.ts'
+export type * from './models/UserProblemProgress.ts'
 export type * from './commonInputTypes.ts'

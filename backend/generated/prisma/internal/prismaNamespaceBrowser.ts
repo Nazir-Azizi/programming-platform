@@ -51,7 +51,18 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-
+  User: 'User',
+  Topic: 'Topic',
+  Problem: 'Problem',
+  TopicProblem: 'TopicProblem',
+  TestCase: 'TestCase',
+  ProgrammingLanguage: 'ProgrammingLanguage',
+  Submission: 'Submission',
+  EvaluationJob: 'EvaluationJob',
+  EvaluationResult: 'EvaluationResult',
+  AIFeedback: 'AIFeedback',
+  TopicProgress: 'TopicProgress',
+  UserProblemProgress: 'UserProblemProgress'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -68,4 +79,177 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const UserScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  role: 'role',
+  accountStatus: 'accountStatus',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const TopicScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TopicScalarFieldEnum = (typeof TopicScalarFieldEnum)[keyof typeof TopicScalarFieldEnum]
+
+
+export const ProblemScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  difficulty: 'difficulty',
+  constraints: 'constraints',
+  inputFormat: 'inputFormat',
+  outputFormat: 'outputFormat',
+  timeLimit: 'timeLimit',
+  memoryLimit: 'memoryLimit',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProblemScalarFieldEnum = (typeof ProblemScalarFieldEnum)[keyof typeof ProblemScalarFieldEnum]
+
+
+export const TopicProblemScalarFieldEnum = {
+  id: 'id',
+  topicId: 'topicId',
+  problemId: 'problemId',
+  order: 'order'
+} as const
+
+export type TopicProblemScalarFieldEnum = (typeof TopicProblemScalarFieldEnum)[keyof typeof TopicProblemScalarFieldEnum]
+
+
+export const TestCaseScalarFieldEnum = {
+  id: 'id',
+  problemId: 'problemId',
+  input: 'input',
+  expectedOutput: 'expectedOutput',
+  type: 'type',
+  order: 'order'
+} as const
+
+export type TestCaseScalarFieldEnum = (typeof TestCaseScalarFieldEnum)[keyof typeof TestCaseScalarFieldEnum]
+
+
+export const ProgrammingLanguageScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  version: 'version',
+  isActive: 'isActive'
+} as const
+
+export type ProgrammingLanguageScalarFieldEnum = (typeof ProgrammingLanguageScalarFieldEnum)[keyof typeof ProgrammingLanguageScalarFieldEnum]
+
+
+export const SubmissionScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  languageId: 'languageId',
+  userId: 'userId',
+  problemId: 'problemId',
+  submittedAt: 'submittedAt'
+} as const
+
+export type SubmissionScalarFieldEnum = (typeof SubmissionScalarFieldEnum)[keyof typeof SubmissionScalarFieldEnum]
+
+
+export const EvaluationJobScalarFieldEnum = {
+  id: 'id',
+  submissionId: 'submissionId',
+  status: 'status',
+  createdAt: 'createdAt',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt'
+} as const
+
+export type EvaluationJobScalarFieldEnum = (typeof EvaluationJobScalarFieldEnum)[keyof typeof EvaluationJobScalarFieldEnum]
+
+
+export const EvaluationResultScalarFieldEnum = {
+  id: 'id',
+  evaluationJobId: 'evaluationJobId',
+  verdict: 'verdict',
+  passedTests: 'passedTests',
+  totalTests: 'totalTests',
+  executionTimeMillisecond: 'executionTimeMillisecond',
+  memoryUsedKilobytes: 'memoryUsedKilobytes',
+  createdAt: 'createdAt'
+} as const
+
+export type EvaluationResultScalarFieldEnum = (typeof EvaluationResultScalarFieldEnum)[keyof typeof EvaluationResultScalarFieldEnum]
+
+
+export const AIFeedbackScalarFieldEnum = {
+  id: 'id',
+  submissionId: 'submissionId',
+  message: 'message',
+  createdAt: 'createdAt'
+} as const
+
+export type AIFeedbackScalarFieldEnum = (typeof AIFeedbackScalarFieldEnum)[keyof typeof AIFeedbackScalarFieldEnum]
+
+
+export const TopicProgressScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  topicId: 'topicId',
+  status: 'status',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt'
+} as const
+
+export type TopicProgressScalarFieldEnum = (typeof TopicProgressScalarFieldEnum)[keyof typeof TopicProgressScalarFieldEnum]
+
+
+export const UserProblemProgressScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  problemId: 'problemId',
+  attemptsCount: 'attemptsCount',
+  isSolved: 'isSolved',
+  firstAttemptAt: 'firstAttemptAt',
+  lastAttemptAt: 'lastAttemptAt',
+  solvedAt: 'solvedAt'
+} as const
+
+export type UserProblemProgressScalarFieldEnum = (typeof UserProblemProgressScalarFieldEnum)[keyof typeof UserProblemProgressScalarFieldEnum]
+
+
+export const SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+} as const
+
+export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

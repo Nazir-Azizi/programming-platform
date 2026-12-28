@@ -6,3 +6,222 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+ 
+enum UserRole {
+  LEARNER
+  ADMIN
+}
+
+enum ProblemDifficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum TestCaseType {
+  SAMPLE
+  HIDDEN
+}
+
+enum EvaluationJobStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum TopicProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum EvaluationVerdict {
+  ACCEPTED
+  WRONG_ANSWER
+  COMPILATION_ERROR
+  RUNTIME_ERROR
+  TIME_LIMIT_EXCEEDED
+  MEMORY_LIMIT_EXCEEDED
+  SYSTEM_ERROR
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         UserRole @default(LEARNER)
+  accountStatus String  @default("ACTIVE")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+ 
+  submissions         Submission[]
+  topicProgress       TopicProgress[]
+  problemProgress     UserProblemProgress[]
+
+  @@index([role])
+  @@index([accountStatus])
+}
+
+model Topic {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String
+  description String   @db.Text
+  order       Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  problems    TopicProblem[]
+  userProgress TopicProgress[]
+
+  @@index([order])
+}
+
+model Problem {
+  id           String            @id @default(uuid()) @db.Uuid
+  title        String
+  description  String            @db.Text
+  difficulty   ProblemDifficulty
+  constraints  String            @db.Text
+  inputFormat  String            @db.Text
+  outputFormat String            @db.Text
+  timeLimit    Int
+  memoryLimit  Int
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  topics          TopicProblem[]
+  testCases       TestCase[]
+  submissions     Submission[]
+  userProgress    UserProblemProgress[]
+
+  @@index([difficulty])
+}
+
+model TopicProblem {
+  id        String @id @default(uuid()) @db.Uuid
+  topicId   String @db.Uuid
+  problemId String @db.Uuid
+  order     Int
+
+  topic   Topic   @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  problem Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+
+  @@unique([topicId, problemId])
+  @@index([topicId, order])
+  @@index([problemId])
+}
+
+model TestCase {
+  id             String       @id @default(uuid()) @db.Uuid
+  problemId      String       @db.Uuid
+  input          String       @db.Text
+  expectedOutput String       @db.Text
+  type           TestCaseType
+  order          Int
+
+  problem Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+
+  @@index([problemId, type, order])
+}
+
+model ProgrammingLanguage {
+  id       String  @id @default(uuid()) @db.Uuid
+  name     String  @unique
+  version  String
+  isActive Boolean @default(true)
+
+  submissions Submission[]
+}
+
+model Submission {
+  id          String   @id @default(uuid()) @db.Uuid
+  code        String   @db.Text
+  languageId  String   @db.Uuid
+  userId      String   @db.Uuid
+  problemId   String   @db.Uuid
+  submittedAt DateTime @default(now())
+
+  language ProgrammingLanguage @relation(fields: [languageId], references: [id], onDelete: Restrict)
+  user     User                @relation(fields: [userId], references: [id], onDelete: Restrict)
+  problem  Problem             @relation(fields: [problemId], references: [id], onDelete: Restrict)
+
+  evaluationJob EvaluationJob?
+  aiFeedback    AIFeedback[]
+
+  @@index([userId, submittedAt])
+  @@index([problemId, submittedAt])
+  @@index([languageId])
+}
+
+model EvaluationJob {
+  id           String              @id @default(uuid()) @db.Uuid
+  submissionId String              @unique @db.Uuid
+  status       EvaluationJobStatus @default(PENDING)
+  createdAt    DateTime            @default(now())
+  startedAt    DateTime?
+  completedAt  DateTime?
+
+  submission Submission        @relation(fields: [submissionId], references: [id], onDelete: Restrict)
+  result     EvaluationResult?
+}
+
+model EvaluationResult {
+  id                       String   @id @default(uuid()) @db.Uuid
+  evaluationJobId          String   @unique @db.Uuid
+  verdict                  EvaluationVerdict
+  passedTests              Int
+  totalTests               Int
+  executionTimeMillisecond Int?
+  memoryUsedKilobytes      Int?
+  createdAt                DateTime @default(now())
+
+  evaluationJob EvaluationJob @relation(fields: [evaluationJobId], references: [id], onDelete: Cascade)
+
+  @@index([verdict])
+}
+
+model AIFeedback {
+  id           String   @id @default(uuid()) @db.Uuid
+  submissionId String   @db.Uuid
+  message      String   @db.Text
+  createdAt    DateTime @default(now())
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId, createdAt])
+}
+
+model TopicProgress {
+  id          String             @id @default(uuid()) @db.Uuid
+  userId      String             @db.Uuid
+  topicId     String             @db.Uuid
+  status      TopicProgressStatus @default(NOT_STARTED)
+  startedAt   DateTime?
+  completedAt DateTime?
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, topicId])
+  @@index([topicId])
+}
+
+model UserProblemProgress {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @db.Uuid
+  problemId      String   @db.Uuid
+  attemptsCount  Int      @default(0)
+  isSolved       Boolean  @default(false)
+  firstAttemptAt DateTime?
+  lastAttemptAt  DateTime?
+  solvedAt       DateTime?
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problem Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, problemId])
+  @@index([problemId])
+}

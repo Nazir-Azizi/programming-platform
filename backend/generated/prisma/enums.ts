@@ -9,7 +9,58 @@
 * 🟢 You can import this file directly.
 */
 
+export const UserRole = {
+  LEARNER: 'LEARNER',
+  ADMIN: 'ADMIN'
+} as const
+
+export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const ProblemDifficulty = {
+  BEGINNER: 'BEGINNER',
+  INTERMEDIATE: 'INTERMEDIATE',
+  ADVANCED: 'ADVANCED'
+} as const
+
+export type ProblemDifficulty = (typeof ProblemDifficulty)[keyof typeof ProblemDifficulty]
+
+
+export const TestCaseType = {
+  SAMPLE: 'SAMPLE',
+  HIDDEN: 'HIDDEN'
+} as const
+
+export type TestCaseType = (typeof TestCaseType)[keyof typeof TestCaseType]
+
+
+export const EvaluationJobStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED'
+} as const
+
+export type EvaluationJobStatus = (typeof EvaluationJobStatus)[keyof typeof EvaluationJobStatus]
+
+
+export const TopicProgressStatus = {
+  NOT_STARTED: 'NOT_STARTED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type TopicProgressStatus = (typeof TopicProgressStatus)[keyof typeof TopicProgressStatus]
+
+
+export const EvaluationVerdict = {
+  ACCEPTED: 'ACCEPTED',
+  WRONG_ANSWER: 'WRONG_ANSWER',
+  COMPILATION_ERROR: 'COMPILATION_ERROR',
+  RUNTIME_ERROR: 'RUNTIME_ERROR',
+  TIME_LIMIT_EXCEEDED: 'TIME_LIMIT_EXCEEDED',
+  MEMORY_LIMIT_EXCEEDED: 'MEMORY_LIMIT_EXCEEDED',
+  SYSTEM_ERROR: 'SYSTEM_ERROR'
+} as const
+
+export type EvaluationVerdict = (typeof EvaluationVerdict)[keyof typeof EvaluationVerdict]
