@@ -1,2 +1,5 @@
+import app from "./app";
 
-console.log(process.env.PORT)
+app.listen(process.env.PORT, () => {
+  console.log(`Server listening on port ${process.env.PORT}`)
+})
