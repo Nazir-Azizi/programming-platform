@@ -82,7 +82,7 @@ export async function processEvaluationJob(
   );
 
   const executionTimeMillisecond = Math.round(
-  executionResult.executionTime
+    executionResult.executionTime
   );
 
   const memoryUsedKilobytes = Math.round(

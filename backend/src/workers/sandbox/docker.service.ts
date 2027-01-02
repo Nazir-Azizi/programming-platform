@@ -5,7 +5,7 @@ import { performance } from "node:perf_hooks";
 
 const docker = new Docker();
 
-const MAX_OUTPUT_SIZE = 1024 * 1024; // 1 MB per stream
+const MAX_OUTPUT_SIZE = 1024 * 1024;
 const STATS_INTERVAL = 250;
 const STREAM_DRAIN_TIMEOUT = 1000;
 
@@ -32,16 +32,6 @@ type ExecutionOutcome =
   | { type: "exit"; statusCode: number }
   | { type: "timeout" }
   | { type: "output-limit" };
-
-export async function checkDockerConnection(): Promise<boolean> {
-  try {
-    await docker.ping();
-    return true;
-  } catch (error) {
-    console.error("Docker connection failed:", error);
-    return false;
-  }
-}
 
 export async function runInDocker(
   options: ContainerExecutionOptions

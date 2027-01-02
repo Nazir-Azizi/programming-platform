@@ -1,8 +1,5 @@
 import type { EvaluationRequest } from "./sandbox/evaluation.types.js";
-import type {
-  SandboxExecutionResult,
-  TestCaseExecutionResult,
-} from "./sandbox/sandbox.types.ts";
+import type { SandboxExecutionResult } from "./sandbox/sandbox.types.ts";
 import { isDeepStrictEqual } from "node:util";
 
 export type EvaluationVerdict =

@@ -1,6 +1,6 @@
 
-import { createServer } from "node:http";
-import app from "./app.js";
+// import { createServer } from "node:http";
+import app from "./app.ts";
 import { prisma } from "./lib/prisma.js";
 // import { startEvaluationWorker, stopEvaluationWorker } from "./workers/evaluation.worker.js";
 import {
@@ -14,9 +14,9 @@ const workerPromise = startEvaluationWorker().catch((error) => {
 
 const PORT = Number(process.env.PORT) || 3000;
 
-const server = createServer(app);
+// const server = createServer(app);
 
-server.listen(PORT, () => {
+const servser = app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
 
@@ -24,7 +24,7 @@ server.listen(PORT, () => {
 async function shutdown(signal: string) {
   console.log(`${signal} received. Shutting down...`);
 
-  server.close();
+  servser.close();
 
   await stopEvaluationWorker();
 
