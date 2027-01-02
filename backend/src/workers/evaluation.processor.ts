@@ -81,20 +81,13 @@ export async function processEvaluationJob(
     executionResult
   );
 
-  const executionTimeMillisecond =
-    executionResult.testCaseResults.reduce(
-      (total, result) => total + result.executionTime,
-      0
-    );
+  const executionTimeMillisecond = Math.round(
+  executionResult.executionTime
+  );
 
-  const memoryUsedKilobytes =
-    executionResult.testCaseResults.length > 0
-      ? Math.max(
-          ...executionResult.testCaseResults.map(
-            (result) => result.memoryUsed
-          )
-        ) * 1024
-      : null;
+  const memoryUsedKilobytes = Math.round(
+    executionResult.memoryUsed * 1024
+  );
 
   await prisma.$transaction([
     prisma.evaluationResult.create({
